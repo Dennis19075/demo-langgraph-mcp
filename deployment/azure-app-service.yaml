@@ -1,0 +1,30 @@
+# Azure App Service Deployment Configuration
+
+# Runtime
+runtime: python:3.11
+
+# Port configuration
+env:
+  - name: WEBSITES_PORT
+    value: "8000"
+
+# Startup command
+startup:
+  command: bash startup.sh
+
+# Health check
+healthcheck:
+  path: /health
+  interval: 30s
+  timeout: 10s
+  retries: 3
+
+# App settings (environment variables)
+# These should be configured in Azure Portal
+appSettings:
+  - AZURE_OPENAI_API_KEY
+  - AZURE_OPENAI_ENDPOINT
+  - AZURE_OPENAI_DEPLOYMENT_NAME
+  - AZURE_OPENAI_API_VERSION
+  - ENVIRONMENT
+  - LOG_LEVEL
