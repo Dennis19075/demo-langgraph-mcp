@@ -27,7 +27,13 @@ This project provides a full-stack solution that:
 └─────────────────────────────────────────────────────────┘
 ```
 
-## 🚀 Quick Start
+## App Preview
+
+![Weather Agent Chat Interface](assets/wheather-agent.chat.png)
+
+*Streamlit frontend showing natural language conversation with the weather agent*
+
+##  Quick Start
 
 ### Local Development
 
