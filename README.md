@@ -1,49 +1,124 @@
-# 🌦️ Weather Agent API - Multi-Source Data Platform
+# 🌦️ Weather Agent - FastAPI + Streamlit Platform
 
-A FastAPI-based backend for integrating multiple weather data sources (satellites, radars) with an AI conversational agent powered by LangGraph and Azure OpenAI.
+A complete weather data platform with FastAPI backend, Streamlit frontend, and AI conversational agent powered by LangGraph and Azure OpenAI.
 
 ## 🎯 Project Overview
 
-This project provides a scalable REST API that:
+This project provides a full-stack solution that:
 
-- Aggregates data from satellite and radar sources
-- Detects weather hazards (floods, fires, storms)
-- Offers conversational AI interface for natural language queries
-- Deploys seamlessly to Azure App Service
-- Designed for mobile app integration
+- **Backend**: FastAPI REST API with AI agent integration
+- **Frontend**: Streamlit web interface for user interaction  
+- **Agent**: LangGraph-powered conversational AI for weather queries
+- **Data Sources**: Mock satellite, radar, flood, and fire detection APIs
+- **Deployment**: Azure App Service with multi-service support
+
+## 🏗️ Architecture
+
+```
+┌─────────────────────────────────────────────────────────┐
+│                Azure App Service                        │
+│  ┌─────────────────────┐  ┌─────────────────────────────┐ │
+│  │  Streamlit Frontend │  │    FastAPI Backend          │ │
+│  │  Port 8501         │◄─┤    Port 8000                │ │
+│  │  - Chat Interface   │  │    - AI Agent (LangGraph)   │ │
+│  │  - Session Mgmt     │  │    - Mock Data Sources      │ │
+│  │  - User Experience  │  │    - REST API Endpoints     │ │
+│  └─────────────────────┘  └─────────────────────────────┘ │
+└─────────────────────────────────────────────────────────┘
+```
+
+## 🚀 Quick Start
+
+### Local Development
+
+```bash
+# Clone the repository
+git clone <your-repo-url>
+cd demo-langgraph-mcp
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Set environment variables
+export AZURE_OPENAI_API_KEY="your-key"
+export AZURE_OPENAI_ENDPOINT="your-endpoint"
+export AZURE_OPENAI_DEPLOYMENT_NAME="your-deployment"
+
+# Option 1: Use the test script (recommended)
+./test-local.sh
+
+# Option 2: Use the launcher
+python launcher.py
+
+# Option 3: Start services manually
+# Terminal 1 - Backend
+uvicorn app.main:app --reload --port 8000
+
+# Terminal 2 - Frontend  
+streamlit run frontend/app.py --server.port 8501
+```
+
+### Access Points
+
+- **🎨 Frontend**: http://localhost:8501 (Main interface)
+- **🔗 Backend API**: http://localhost:8000/docs (API documentation)
+- **❤️ Health Check**: http://localhost:8000/health (Service status)
 
 ## 📁 Project Structure
 
 ```
-demo-langprah-mcp/
-├── app/                          # Main application
-│   ├── api/                      # API endpoints
-│   │   └── routes.py            # Chat + mock data routes
-│   ├── services/                 # Business logic
+demo-langgraph-mcp/
+├── app/                          # FastAPI Backend
+│   ├── api/routes.py            # Chat + mock data endpoints
+│   ├── services/
 │   │   ├── agent_service.py     # LangGraph AI agent ⭐
 │   │   └── mock_data_sources.py # Mock satellite/radar APIs
-│   ├── core/                     # Configuration
-│   │   └── config.py            # Settings management
-│   └── main.py                  # FastAPI app
+│   ├── core/config.py           # Configuration management
+│   └── main.py                  # FastAPI application
 │
-├── tests/                        # Test suite
-│   ├── conftest.py
-│   └── test_api.py
+├── frontend/                     # Streamlit Frontend ✨
+│   ├── app.py                   # Main Streamlit interface
+│   ├── .streamlit/config.toml   # Streamlit configuration
+│   └── __init__.py
+│
+├── deployment/                   # Azure Deployment
+│   ├── azure-app-service.yaml   # Azure configuration
+│   └── startup.sh               # Multi-service startup script
 │
 ├── docs/                         # Documentation
-│   ├── ARCHITECTURE.md          # Project architecture
-│   ├── MIGRATION-PLAN.md        # Development roadmap
-│   └── AZURE-DEPLOYMENT.md      # Deployment guide
+│   ├── FRONTEND-DEPLOYMENT.md   # Frontend deployment guide
+│   ├── AZURE-DEPLOYMENT.md      # Backend deployment guide  
+│   ├── ARCHITECTURE.md          # System architecture
+│   └── MIGRATION-PLAN.md        # Development roadmap
 │
-├── deployment/                   # Deployment files
-│   ├── azure-app-service.yaml
-│   └── startup.sh
+├── tests/                        # Test suite
+│   ├── test_api.py              # API tests
+│   └── conftest.py              # Test configuration
 │
-├── notebooks/                    # Jupyter notebooks
-│   └── agente-conversacional-demo.ipynb
-│
-├── requirements.txt              # Dependencies
-└── README.md                     # This file
+├── launcher.py                   # Multi-service orchestrator
+├── test-local.sh                # Quick local testing script
+├── requirements.txt             # Combined dependencies
+└── README.md                    # This file
+```
+
+## 💬 Frontend Features
+
+The Streamlit interface provides:
+
+- **🗨️ Chat Interface**: Natural language conversation with the agent
+- **📝 Session Management**: Persistent conversation sessions
+- **💡 Example Prompts**: Pre-configured questions to get started
+- **📊 Service Status**: Real-time backend connection monitoring
+- **📱 Responsive Design**: Works on desktop and mobile
+
+### Example Queries to Try
+
+```
+🌍 "What's the weather at coordinates -0.23, -78.52?"
+🔥 "Are there any fires detected nearby?"  
+🌧️ "Show me precipitation data for Quito"
+📡 "What satellite data is available?"
+🌪️ "Any storm warnings for Ecuador?"
 ```
 
 ## 🚀 Quick Start

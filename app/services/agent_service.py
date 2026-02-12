@@ -201,13 +201,13 @@ class WeatherAgent:
     def _create_llm(self):
         """Create LLM instance (Azure OpenAI or OpenAI)"""
         if settings.AZURE_OPENAI_API_KEY and settings.AZURE_OPENAI_ENDPOINT:
-            # Use Azure OpenAI
+            # Use Azure OpenAI - credentials from environment variables
             return AzureChatOpenAI(
                 azure_endpoint=settings.AZURE_OPENAI_ENDPOINT,
                 api_key=settings.AZURE_OPENAI_API_KEY,
-                deployment_name=settings.AZURE_OPENAI_DEPLOYMENT_NAME,
+                azure_deployment=settings.AZURE_OPENAI_DEPLOYMENT_NAME,
                 api_version=settings.AZURE_OPENAI_API_VERSION,
-                temperature=0,
+                temperature=1,
                 max_retries=3
             )
         else:

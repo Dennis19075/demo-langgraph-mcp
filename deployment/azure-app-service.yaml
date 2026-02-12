@@ -1,4 +1,5 @@
 # Azure App Service Deployment Configuration
+# Supports both FastAPI backend and Streamlit frontend
 
 # Runtime
 runtime: python:3.11
@@ -12,7 +13,7 @@ env:
 startup:
   command: bash startup.sh
 
-# Health check
+# Health check (works for backend mode)
 healthcheck:
   path: /health
   interval: 30s
@@ -28,3 +29,6 @@ appSettings:
   - AZURE_OPENAI_API_VERSION
   - ENVIRONMENT
   - LOG_LEVEL
+  - LAUNCH_MODE # "both", "frontend", "backend"
+  - BACKEND_PORT # Default: 8000 
+  - FRONTEND_PORT # Default: 8501
